@@ -4,7 +4,7 @@ This domain exists for use in documentation and examples. You can use it freely 
 
 [More information...](https://www.iana.org/domains/example)
 
----
+______________________________________________________________________
 
 **CSS Styles:**
 
@@ -32,3 +32,4 @@ a:link, a:visited {
 
 @media (max-width: 700px) {
     div {
+```

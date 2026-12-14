@@ -28,4 +28,3 @@ cargo install twars-url2md
 ## Checksums
 
 <!-- Checksums will be added by CI -->
-

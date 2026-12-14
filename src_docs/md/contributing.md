@@ -7,38 +7,41 @@ We welcome contributions to `twars-url2md`. This guide explains how to set up yo
 ### Development Environment Setup
 
 1. **Prerequisites**
+
    ```bash
    # Install Rust (1.70.0 or later)
    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
    source $HOME/.cargo/env
-   
+
    # Verify installation
    rustc --version
    cargo --version
    ```
 
-2. **Clone and Build**
+1. **Clone and Build**
+
    ```bash
    git clone https://github.com/twardoch/twars-url2md.git
    cd twars-url2md
-   
+
    # Build in debug mode
    cargo build
-   
+
    # Run tests
    cargo test --all-features
-   
+
    # Check formatting and linting
    cargo fmt --check
    cargo clippy --all-targets --all-features
    ```
 
-3. **Development Tools**
+1. **Development Tools**
+
    ```bash
    # Install additional tools
    rustup component add rustfmt clippy
    cargo install cargo-audit cargo-watch
-   
+
    # For continuous testing during development
    cargo watch -x test
    ```
@@ -72,43 +75,48 @@ docs/                # Generated documentation
 ### Making Changes
 
 1. **Create a Feature Branch**
+
    ```bash
    git checkout -b feature/your-feature-name
    # or
    git checkout -b fix/issue-description
    ```
 
-2. **Make Your Changes**
+1. **Make Your Changes**
+
    - Follow coding standards below
    - Add tests for new functionality
    - Update documentation as needed
 
-3. **Test Your Changes**
+1. **Test Your Changes**
+
    ```bash
    # Run all tests
    cargo test --all-features
-   
+
    # Run specific test
    cargo test test_url_extraction
-   
+
    # Run integration tests
    cargo test --test integration
-   
+
    # Check formatting
    cargo fmt --check
-   
+
    # Run linter
    cargo clippy --all-targets --all-features
    ```
 
-4. **Commit and Push**
+1. **Commit and Push**
+
    ```bash
    git add .
    git commit -m "feat: add new URL extraction feature"
    git push origin feature/your-feature-name
    ```
 
-5. **Create Pull Request**
+1. **Create Pull Request**
+
    - Use GitHub web interface
    - Fill out PR template
    - Link related issues
@@ -118,7 +126,7 @@ docs/                # Generated documentation
 Use conventional commits:
 
 - `feat:` - New features
-- `fix:` - Bug fixes  
+- `fix:` - Bug fixes
 - `docs:` - Documentation changes
 - `style:` - Code style changes
 - `refactor:` - Code refactoring
@@ -126,6 +134,7 @@ Use conventional commits:
 - `chore:` - Maintenance tasks
 
 Examples:
+
 ```
 feat: add support for custom User-Agent headers
 fix: handle malformed URLs gracefully
@@ -140,28 +149,31 @@ test: add integration tests for packed output
 Follow standard Rust conventions:
 
 1. **Formatting**
+
    ```bash
    cargo fmt
    ```
 
-2. **Naming Conventions**
+1. **Naming Conventions**
+
    ```rust
    // Functions and variables: snake_case
    fn process_urls() {}
    let url_count = 0;
-   
+
    // Types and traits: PascalCase
    struct UrlProcessor {}
    trait ContentConverter {}
-   
+
    // Constants: SCREAMING_SNAKE_CASE
    const MAX_RETRIES: u32 = 3;
    ```
 
-3. **Error Handling**
+1. **Error Handling**
+
    ```rust
    use anyhow::{Result, Context};
-   
+
    fn process_url(url: &str) -> Result<String> {
        fetch_content(url)
            .with_context(|| format!("Failed to fetch URL: {}", url))?;
@@ -169,8 +181,9 @@ Follow standard Rust conventions:
    }
    ```
 
-4. **Documentation**
-   ```rust
+1. **Documentation**
+
+   ````rust
    /// Processes a URL and converts it to Markdown.
    /// 
    /// # Arguments
@@ -190,19 +203,21 @@ Follow standard Rust conventions:
    pub fn process_url(url: &str, config: &Config) -> Result<String> {
        // Implementation
    }
-   ```
+   ````
 
 ### Code Organization
 
 1. **Module Structure**
+
    - Keep modules focused
    - Use `pub(crate)` for internal APIs
    - Document public APIs
 
-2. **Error Types**
+1. **Error Types**
+
    ```rust
    use thiserror::Error;
-   
+
    #[derive(Error, Debug)]
    pub enum ProcessingError {
        #[error("Network error: {0}")]
@@ -213,7 +228,8 @@ Follow standard Rust conventions:
    }
    ```
 
-3. **Async Code**
+1. **Async Code**
+
    ```rust
    pub async fn fetch_multiple_urls(urls: Vec<String>) -> Result<Vec<String>> {
        let futures = urls.into_iter()
@@ -229,6 +245,7 @@ Follow standard Rust conventions:
 ### Test Categories
 
 1. **Unit Tests** (`src/tests.rs`)
+
    ```rust
    #[cfg(test)]
    mod tests {
@@ -250,11 +267,12 @@ Follow standard Rust conventions:
    }
    ```
 
-2. **Integration Tests** (`tests/integration/`)
+1. **Integration Tests** (`tests/integration/`)
+
    ```rust
    use twars_url2md::{process_urls, Config};
    use tempfile::tempdir;
-   
+
    #[tokio::test]
    async fn test_end_to_end_processing() {
        let temp_dir = tempdir().unwrap();
@@ -272,10 +290,11 @@ Follow standard Rust conventions:
    }
    ```
 
-3. **Benchmark Tests** (`tests/benchmarks/`)
+1. **Benchmark Tests** (`tests/benchmarks/`)
+
    ```rust
    use criterion::{criterion_group, criterion_main, Criterion};
-   
+
    fn benchmark_url_extraction(c: &mut Criterion) {
        let text = include_str!("../fixtures/large_html_file.html");
        
@@ -283,7 +302,7 @@ Follow standard Rust conventions:
            b.iter(|| extract_urls_from_text(text, None))
        });
    }
-   
+
    criterion_group!(benches, benchmark_url_extraction);
    criterion_main!(benches);
    ```
@@ -301,21 +320,25 @@ Follow standard Rust conventions:
 ### High-Priority Areas
 
 1. **Performance Optimizations**
+
    - Memory usage improvements
    - Faster HTML processing
    - Better concurrency patterns
 
-2. **Content Processing**
+1. **Content Processing**
+
    - Enhanced HTML cleaning rules
    - Better Markdown conversion quality
    - Support for more content types
 
-3. **Error Handling**
+1. **Error Handling**
+
    - More specific error messages
    - Better recovery strategies
    - Improved debugging information
 
-4. **Platform Support**
+1. **Platform Support**
+
    - Additional architecture support
    - Package manager integrations
    - Container optimizations
@@ -323,16 +346,19 @@ Follow standard Rust conventions:
 ### Medium-Priority Areas
 
 1. **Output Formats**
+
    - Additional export formats (AsciiDoc, reStructuredText)
    - Custom output templates
    - Metadata extraction and embedding
 
-2. **Configuration**
+1. **Configuration**
+
    - Configuration file support
    - More granular control options
    - Environment-specific presets
 
-3. **Monitoring and Observability**
+1. **Monitoring and Observability**
+
    - Progress reporting improvements
    - Metrics collection
    - Better logging structured data
@@ -340,16 +366,19 @@ Follow standard Rust conventions:
 ### Documentation Improvements
 
 1. **User Documentation**
+
    - More usage examples
    - Troubleshooting guides
    - Video tutorials
 
-2. **Developer Documentation**
+1. **Developer Documentation**
+
    - Architecture deep dives
    - API documentation
    - Integration examples
 
-3. **Community Resources**
+1. **Community Resources**
+
    - FAQ compilation
    - Community showcase
    - Best practices guide
@@ -396,9 +425,9 @@ Any additional context or considerations.
 ### Review Process
 
 1. **Automated Checks**: CI runs tests and linting
-2. **Code Review**: Maintainers review for quality and design
-3. **Discussion**: Address feedback and make necessary changes
-4. **Approval**: Once approved, PR will be merged
+1. **Code Review**: Maintainers review for quality and design
+1. **Discussion**: Address feedback and make necessary changes
+1. **Approval**: Once approved, PR will be merged
 
 ### After Your PR is Merged
 
@@ -411,6 +440,7 @@ Any additional context or considerations.
 ### Version Management
 
 We use semantic versioning (SemVer):
+
 - **MAJOR**: Breaking changes
 - **MINOR**: New features (backward compatible)
 - **PATCH**: Bug fixes (backward compatible)
@@ -418,6 +448,7 @@ We use semantic versioning (SemVer):
 ### Release Workflow
 
 1. **Prepare Release**
+
    ```bash
    # Update version in Cargo.toml
    # Update CHANGELOG.md
@@ -425,13 +456,15 @@ We use semantic versioning (SemVer):
    git commit -m "chore: release v1.2.3"
    ```
 
-2. **Create Tag**
+1. **Create Tag**
+
    ```bash
    git tag -a v1.2.3 -m "Release v1.2.3"
    git push origin v1.2.3
    ```
 
-3. **Automated Release**
+1. **Automated Release**
+
    - GitHub Actions builds binaries
    - Creates GitHub release
    - Publishes to crates.io
@@ -441,6 +474,7 @@ We use semantic versioning (SemVer):
 ### Code of Conduct
 
 We follow the [Rust Code of Conduct](https://www.rust-lang.org/policies/code-of-conduct):
+
 - Be friendly and welcoming
 - Be patient and constructive
 - Be respectful of different viewpoints
@@ -459,7 +493,7 @@ We follow the [Rust Code of Conduct](https://www.rust-lang.org/policies/code-of-
 - **Discussions**: Ask questions in GitHub Discussions
 - **Code Review**: Request review from maintainers
 
----
+______________________________________________________________________
 
 **First-Time Contributors**: Look for issues labeled `good first issue` or `help wanted`. Don't hesitate to ask questions.
 

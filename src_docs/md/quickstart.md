@@ -104,6 +104,7 @@ twars-url2md -i urls.txt -o individual/ --pack combined.md
 ```
 
 Packed format:
+
 ```markdown
 # https://www.rust-lang.org
 
@@ -186,39 +187,27 @@ curl -s https://news.ycombinator.com | \
 ## Quick Examples by Use Case
 
 === "Website Backup"
-    ```bash
-    # Backup pages
-    cat > backup_urls.txt << EOF
-    https://company.com/important-doc
-    https://company.com/api-reference  
-    https://company.com/user-guide
-    EOF
-    
-    twars-url2md -i backup_urls.txt -o backup/ --pack complete-backup.md -v
-    ```
+\`\`\`bash
+\# Backup pages
+cat > backup_urls.txt \<< EOF
+https://company.com/important-doc
+https://company.com/api-reference\
+https://company.com/user-guide
+EOF
+
+````
+twars-url2md -i backup_urls.txt -o backup/ --pack complete-backup.md -v
+```
+````
 
 === "Research Collection"
-    ```bash
-    # Save papers
-    twars-url2md \
-      "https://arxiv.org/abs/2301.07041" \
-      "https://openreview.net/forum?id=abc123" \
-      --pack research-$(date +%Y%m%d).md
-    ```
+`bash     # Save papers     twars-url2md \       "https://arxiv.org/abs/2301.07041" \       "https://openreview.net/forum?id=abc123" \       --pack research-$(date +%Y%m%d).md     `
 
 === "Tutorial Archive"
-    ```bash
-    # Save tutorials
-    echo "https://doc.rust-lang.org/book/" | \
-      twars-url2md --stdin -o tutorials/ -v
-    ```
+`bash     # Save tutorials     echo "https://doc.rust-lang.org/book/" | \       twars-url2md --stdin -o tutorials/ -v     `
 
 === "News Articles"
-    ```bash
-    # Save daily articles
-    cat today_articles.txt | \
-      twars-url2md --stdin --pack "news-$(date +%Y-%m-%d).md"
-    ```
+`bash     # Save daily articles     cat today_articles.txt | \       twars-url2md --stdin --pack "news-$(date +%Y-%m-%d).md"     `
 
 ## Performance Tips
 
@@ -280,15 +269,15 @@ cat test/httpbin.org/html.md
 
 ## Next Steps
 
-- [Advanced Features](advanced.md)  
-- [Configuration](configuration.md)  
-- [Usage](usage.md)  
-- [API Reference](api.md)  
+- [Advanced Features](advanced.md)
+- [Configuration](configuration.md)
+- [Usage](usage.md)
+- [API Reference](api.md)
 
----
+______________________________________________________________________
 
 !!! tip ""
-    - Use `-v` for progress on big jobs
-    - `--pack` merges content into one file
-    - Default output mirrors URL structure
-    - Local files work like remote ones
+\- Use `-v` for progress on big jobs
+\- `--pack` merges content into one file
+\- Default output mirrors URL structure
+\- Local files work like remote ones

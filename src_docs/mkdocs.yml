@@ -2,11 +2,9 @@ site_name: twars-url2md Documentation
 site_description: A powerful CLI tool that fetches web pages and converts them to clean Markdown format
 site_author: Adam Twardoch
 site_url: https://twardoch.github.io/twars-url2md/
-
 repo_name: twardoch/twars-url2md
 repo_url: https://github.com/twardoch/twars-url2md
 edit_uri: edit/main/src_docs/md/
-
 theme:
   name: material
   language: en
@@ -45,13 +43,11 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-
 plugins:
   - search:
       lang: en
   - minify:
       minify_html: true
-
 markdown_extensions:
   - admonition
   - attr_list
@@ -96,23 +92,21 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 nav:
   - Home: index.md
   - Getting Started:
-    - Installation: installation.md
-    - Quick Start: quickstart.md
+      - Installation: installation.md
+      - Quick Start: quickstart.md
   - User Guide:
-    - Basic Usage: usage.md
-    - Advanced Features: advanced.md
-    - Configuration: configuration.md
+      - Basic Usage: usage.md
+      - Advanced Features: advanced.md
+      - Configuration: configuration.md
   - Development:
-    - Architecture: architecture.md
-    - Style Guide: STYLE_GUIDE.md
-    - Contributing: contributing.md
-    - Testing: testing.md
-    - API Reference: api.md
-
+      - Architecture: architecture.md
+      - Style Guide: STYLE_GUIDE.md
+      - Contributing: contributing.md
+      - Testing: testing.md
+      - API Reference: api.md
 extra:
   version:
     provider: mike
@@ -121,17 +115,13 @@ extra:
       link: https://github.com/twardoch/twars-url2md
     - icon: fontawesome/brands/rust
       link: https://crates.io/crates/twars-url2md
-
 copyright: Copyright &copy; 2024 Adam Twardoch. Licensed under MIT License.
-
 # Custom CSS
 extra_css:
   - assets/extra.css
-
 # Custom JavaScript  
 extra_javascript:
   - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-
 docs_dir: md
 site_dir: ../docs

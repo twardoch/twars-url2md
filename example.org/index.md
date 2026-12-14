@@ -4,7 +4,7 @@ This domain exists solely for use in documentation and examples. You can use it 
 
 [More information...](https://www.iana.org/domains/example)
 
----
+______________________________________________________________________
 
 **Technical Notes:**
 
@@ -13,13 +13,13 @@ This domain exists solely for use in documentation and examples. You can use it 
 - **Restriction**: No prior approval required
 - **Link**: See IANA's official registry for complete details
 
----
+______________________________________________________________________
 
 **CSS Styling Applied:**
 
 - Background: Light gray (#f0f0f2)
 - Font family: System default fonts with web-safe fallbacks
-- Content container: 
+- Content container:
   - Width: 600px (auto-adjusts for mobile)
   - Margin: 5em auto (centers content)
   - Padding: 2em

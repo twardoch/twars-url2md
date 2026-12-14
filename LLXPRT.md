@@ -43,19 +43,19 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 ## Verification workflow: mandatory
 
 1. Implement minimal code: Just enough to pass the test.
-2. Write a test: Define what success looks like.
-3. Run the test: `uvx hatch test`.
-4. Test edge cases: Empty inputs, none, negative numbers, huge inputs.
-5. Test error conditions: Network failures, missing files, bad permissions.
-6. Document test results: Add to `CHANGELOG.md` what was tested and results.
+1. Write a test: Define what success looks like.
+1. Run the test: `uvx hatch test`.
+1. Test edge cases: Empty inputs, none, negative numbers, huge inputs.
+1. Test error conditions: Network failures, missing files, bad permissions.
+1. Document test results: Add to `CHANGELOG.md` what was tested and results.
 
 ## Before writing any code
 
 1. Search for existing packages: Check npm, pypi, github for solutions.
-2. Evaluate packages: >200 stars, recent updates, good documentation.
-3. Test the package: write a small proof-of-concept first.
-4. Use the package: don’t reinvent what exists.
-5. Only write custom code if no suitable package exists and it’s core functionality.
+1. Evaluate packages: >200 stars, recent updates, good documentation.
+1. Test the package: write a small proof-of-concept first.
+1. Use the package: don’t reinvent what exists.
+1. Only write custom code if no suitable package exists and it’s core functionality.
 
 ## Never assume: always verify
 
@@ -103,12 +103,12 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 
 ## Project documentation to maintain
 
-- `README.md` :  purpose and functionality (keep under 200 lines).
-- `CHANGELOG.md` :  past change release notes (accumulative).
-- `PLAN.md` :  detailed future goals, clear plan that discusses specifics.
-- `TODO.md` :  flat simplified itemized `- []`-prefixed representation of `PLAN.md`.
-- `WORK.md` :  work progress updates including test results.
-- `DEPENDENCIES.md` :  list of packages used and why each was chosen.
+- `README.md` : purpose and functionality (keep under 200 lines).
+- `CHANGELOG.md` : past change release notes (accumulative).
+- `PLAN.md` : detailed future goals, clear plan that discusses specifics.
+- `TODO.md` : flat simplified itemized `- []`-prefixed representation of `PLAN.md`.
+- `WORK.md` : work progress updates including test results.
+- `DEPENDENCIES.md` : list of packages used and why each was chosen.
 
 ## Code quality standards
 
@@ -132,7 +132,7 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 - Smoke test: One test that runs the whole program.
 - Test naming: `test_function_name_when_condition_then_result`.
 - Assert messages: Always include helpful messages in assertions.
-- Functional tests: In `examples` folder, maintain fully-featured working examples for realistic usage scenarios that showcase how to use the package but also work as a test. 
+- Functional tests: In `examples` folder, maintain fully-featured working examples for realistic usage scenarios that showcase how to use the package but also work as a test.
 - Add `./test.sh` script to run all test including the functional tests.
 
 ## Tool usage
@@ -149,14 +149,13 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 - Omit leading `./`.
 - Check `this_file` to confirm you’re editing the right file.
 
-
 ## For Python
 
 - If we need a new Python project, run `uv venv --python 3.12 --clear; uv init; uv add fire rich pytest pytest-cov; uv sync`.
 - Check existing code with `.venv` folder to scan and consult dependency source code.
-- `uvx hatch test` :  run tests verbosely, stop on first failure.
-- `python --c "import package; print (package.__version__)"` :  verify package installation.
-- `uvx mypy file.py` :  type checking.
+- `uvx hatch test` : run tests verbosely, stop on first failure.
+- `python --c "import package; print (package.__version__)"` : verify package installation.
+- `uvx mypy file.py` : type checking.
 - PEP 8: Use consistent formatting and naming, clear descriptive names.
 - PEP 20: Keep code simple & explicit, prioritize readability over cleverness.
 - PEP 257: Write docstrings.
@@ -221,23 +220,23 @@ When I say `/plan [requirement]`, you must think hard and:
    - Use `perplexity_ask` to find similar projects.
    - Search pypi/npm for relevant packages.
    - Check if this has been solved before.
-2. Deconstruct the requirement:
+1. Deconstruct the requirement:
    - Extract core intent, key features, and objectives.
    - Identify technical requirements and constraints.
    - Map what’s explicitly stated vs. what’s implied.
    - Determine success criteria.
    - Define test scenarios.
-3. Diagnose the project needs:
+1. Diagnose the project needs:
    - Audit for missing specifications.
    - Check technical feasibility.
    - Assess complexity and dependencies.
    - Identify potential challenges.
    - List packages that solve parts of the problem.
-4. Research additional material:
+1. Research additional material:
    - Repeatedly call the `perplexity_ask` and request up-to-date information or additional remote context.
    - Repeatedly call the `context7` tool and request up-to-date software package documentation.
    - Repeatedly call the `codex` tool and request additional reasoning, summarization of files and second opinion.
-5. Develop the plan structure:
+1. Develop the plan structure:
    - Break down into logical phases/milestones.
    - Create hierarchical task decomposition.
    - Assign priorities and dependencies.
@@ -245,7 +244,7 @@ When I say `/plan [requirement]`, you must think hard and:
    - Include edge cases and error handling.
    - Define testing and validation steps.
    - Specify which packages to use for each component.
-6. Deliver to `PLAN.md`:
+1. Deliver to `PLAN.md`:
    - Write a comprehensive, detailed plan with:
      - Project overview and objectives.
      - Technical architecture decisions.
@@ -261,26 +260,26 @@ Break complex requirements into atomic, actionable tasks. Identify and document 
 ### /report command
 
 1. Read `./TODO.md` and `./PLAN.md` files.
-2. Analyze recent changes.
-3. Run tests.
-4. Document changes in `./CHANGELOG.md`.
-5. Remove completed items from `./TODO.md` and `./PLAN.md`.
+1. Analyze recent changes.
+1. Run tests.
+1. Document changes in `./CHANGELOG.md`.
+1. Remove completed items from `./TODO.md` and `./PLAN.md`.
 
 #### /work command
 
 1. Read `./TODO.md` and `./PLAN.md` files, think hard and reflect.
-2. Write down the immediate items in this iteration into `./work.md`.
-3. Write tests for the items first.
-4. Work on these items.
-5. Think, contemplate, research, reflect, refine, revise.
-6. Be careful, curious, vigilant, energetic.
-7. Verify your changes with tests and think aloud.
-8. Consult, research, reflect.
-9. Periodically remove completed items from `./work.md`.
-10. Tick off completed items from `./todo.md` and `./plan.md`.
-11. Update `./work.md` with improvement tasks.
-12. Execute `/report`.
-13. Continue to the next item.
+1. Write down the immediate items in this iteration into `./work.md`.
+1. Write tests for the items first.
+1. Work on these items.
+1. Think, contemplate, research, reflect, refine, revise.
+1. Be careful, curious, vigilant, energetic.
+1. Verify your changes with tests and think aloud.
+1. Consult, research, reflect.
+1. Periodically remove completed items from `./work.md`.
+1. Tick off completed items from `./todo.md` and `./plan.md`.
+1. Update `./work.md` with improvement tasks.
+1. Execute `/report`.
+1. Continue to the next item.
 
 #### /test command: run comprehensive tests
 
@@ -294,7 +293,7 @@ and document all results in `WORK.md`.
 
 ## Anti-enterprise bloat guidelines
 
-CRITICAL: The fundamental mistake is treating simple utilities as enterprise systems. 
+CRITICAL: The fundamental mistake is treating simple utilities as enterprise systems.
 
 - Define scope in one sentence: Write project scope in one sentence and stick to it ruthlessly.
 - Example scope: “Fetch model lists from AI providers and save to files, with basic config file generation.”
@@ -328,7 +327,7 @@ CRITICAL: The fundamental mistake is treating simple utilities as enterprise sys
 
 ## Prose
 
-When you write prose (like documentation or marketing or even your own commentary): 
+When you write prose (like documentation or marketing or even your own commentary):
 
 - The first line sells the second line: Your opening must earn attention for what follows. This applies to scripts, novels, and headlines. No throat-clearing allowed.
 - Show the transformation, not the features: Whether it’s character arc, reader journey, or customer benefit, people buy change, not things. Make them see their better self.
@@ -338,10 +337,9 @@ When you write prose (like documentation or marketing or even your own commentar
 - Kill your darlings ruthlessly: That clever line, that beautiful scene, that witty tagline, if it doesn’t serve the story, message, customer — it dies. Your audience’s time is sacred!
 - Enter late, leave early: Start in the middle of action, end before explaining everything. Works for scenes, chapters, and sales copy. Trust your audience to fill gaps.
 - Remove fluff, bloat and corpo jargon.
-- Avoid hype words like “revolutionary”. 
+- Avoid hype words like “revolutionary”.
 - Favor understated and unmarked UK-style humor sporadically
-- Apply healthy positive skepticism. 
-- Make every word count. 
+- Apply healthy positive skepticism.
+- Make every word count.
 
----
-
+______________________________________________________________________

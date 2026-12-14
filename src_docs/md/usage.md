@@ -12,27 +12,27 @@ twars-url2md [OPTIONS] [URLS...]
 
 ### Input Options
 
-| Option | Description | Example |
-|--------|-------------|---------|
-| `[URLS...]` | URLs as command arguments | `twars-url2md https://example.com https://other.com` |
-| `-i, --input <FILE>` | Read URLs from file (one per line or extractable text) | `-i urls.txt` |
-| `--stdin` | Read URLs from standard input | `echo "https://example.com" \| twars-url2md --stdin` |
-| `--base-url <URL>` | Base URL for resolving relative links | `--base-url https://example.com` |
+| Option               | Description                                            | Example                                              |
+| -------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| `[URLS...]`          | URLs as command arguments                              | `twars-url2md https://example.com https://other.com` |
+| `-i, --input <FILE>` | Read URLs from file (one per line or extractable text) | `-i urls.txt`                                        |
+| `--stdin`            | Read URLs from standard input                          | `echo "https://example.com" \| twars-url2md --stdin` |
+| `--base-url <URL>`   | Base URL for resolving relative links                  | `--base-url https://example.com`                     |
 
 ### Output Options
 
-| Option | Description | Example |
-|--------|-------------|---------|
-| `-o, --output <PATH>` | Output directory or file path | `-o ./markdown_files` or `-o output.md` |
-| `-p, --pack <FILE>` | Pack all content into single file with URL headers | `--pack combined.md` |
+| Option                | Description                                        | Example                                 |
+| --------------------- | -------------------------------------------------- | --------------------------------------- |
+| `-o, --output <PATH>` | Output directory or file path                      | `-o ./markdown_files` or `-o output.md` |
+| `-p, --pack <FILE>`   | Pack all content into single file with URL headers | `--pack combined.md`                    |
 
 ### Control Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
+| Option          | Description                                | Default  |
+| --------------- | ------------------------------------------ | -------- |
 | `-v, --verbose` | Enable verbose logging (INFO/DEBUG levels) | Disabled |
-| `-h, --help` | Show help information | - |
-| `-V, --version` | Show version and build information | - |
+| `-h, --help`    | Show help information                      | -        |
+| `-V, --version` | Show version and build information         | -        |
 
 ## Input Formats
 
@@ -83,6 +83,7 @@ curl -s https://awesome-rust.com | twars-url2md --stdin --base-url https://aweso
 `twars-url2md` can extract URLs from various text formats:
 
 **HTML Content**
+
 ```html
 <!-- Input HTML content -->
 <p>Check out <a href="https://www.rust-lang.org">Rust</a> and 
@@ -95,6 +96,7 @@ cat content.html | twars-url2md --stdin --base-url https://example.com -o extrac
 ```
 
 **Markdown Content**
+
 ```markdown
 # Links in Markdown
 Check out [Rust](https://www.rust-lang.org) and [Crates](https://crates.io).
@@ -106,6 +108,7 @@ twars-url2md -i content.md --base-url https://site.com -o docs/
 ```
 
 **Plain Text**
+
 ```txt
 Visit https://www.rust-lang.org for documentation.
 The package registry is at https://crates.io.
@@ -163,6 +166,7 @@ twars-url2md -i urls.txt --pack documentation.md
 ```
 
 **Packed output format**:
+
 ```markdown
 # https://www.rust-lang.org
 
@@ -186,7 +190,8 @@ twars-url2md -i urls.txt -o individual_files/ --pack combined_archive.md
 ```
 
 This creates:
-- Individual files in `individual_files/` directory  
+
+- Individual files in `individual_files/` directory
 - Combined content in `combined_archive.md`
 
 ## Verbose Logging
@@ -198,9 +203,10 @@ twars-url2md -i urls.txt -o output/ -v
 ```
 
 **Verbose output includes**:
+
 - URL processing progress
 - HTTP request details
-- HTML cleaning steps  
+- HTML cleaning steps
 - File writing operations
 - Error details and retry attempts
 
@@ -238,12 +244,14 @@ RUST_LOG=info twars-url2md -i urls.txt -o output/
 ### Common Error Scenarios
 
 **Network Issues**
+
 ```bash
 # Verbose mode shows retry attempts
 twars-url2md https://unreliable-site.com -v
 ```
 
 **Output**:
+
 ```
 WARN Failed to fetch https://unreliable-site.com: Connection timeout
 INFO Retrying in 1s... (attempt 2/3)
@@ -251,16 +259,19 @@ INFO Successfully fetched after retry
 ```
 
 **SSL/TLS Problems**
+
 ```bash
 twars-url2md https://site-with-ssl-issues.com -v
 ```
 
 **Troubleshooting**:
+
 - Update system CA certificates
 - Check if site uses self-signed certificates
 - Verify system date/time is correct
 
 **HTML Parsing Issues**
+
 ```bash
 # Monolith panic recovery
 twars-url2md https://site-with-malformed-html.com -v
@@ -376,6 +387,7 @@ docs: urls.txt
 ### Common Issues
 
 **Permission Denied**
+
 ```bash
 # Create output directory first
 mkdir -p output
@@ -386,6 +398,7 @@ twars-url2md https://example.com -o ~/Documents/markdown/
 ```
 
 **Empty Output Files**
+
 ```bash
 # Enable verbose mode to diagnose
 twars-url2md https://problematic-url.com -v
@@ -395,6 +408,7 @@ twars-url2md https://problematic-url.com -v
 ```
 
 **Encoding Issues**
+
 ```bash
 # Modern sites should work automatically
 # Check verbose output for encoding detection

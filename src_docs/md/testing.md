@@ -33,10 +33,10 @@ tests/
 ### Test Categories
 
 1. **Unit Tests** - Individual component functionality
-2. **Integration Tests** - End-to-end workflows
-3. **Performance Tests** - Benchmarks and profiling
-4. **Compatibility Tests** - Edge cases and different inputs
-5. **Security Tests** - Input validation and safety
+1. **Integration Tests** - End-to-end workflows
+1. **Performance Tests** - Benchmarks and profiling
+1. **Compatibility Tests** - Edge cases and different inputs
+1. **Security Tests** - Input validation and safety
 
 ## Running Tests
 
@@ -214,7 +214,7 @@ mod html_tests {
 
 ### Markdown Conversion Tests
 
-```rust
+````rust
 #[cfg(test)]
 mod markdown_tests {
     use super::*;
@@ -259,7 +259,7 @@ mod markdown_tests {
         assert!(markdown.contains("```")); // Code blocks preserved
     }
 }
-```
+````
 
 ## Integration Tests
 
@@ -699,9 +699,10 @@ fi
 cargo watch -x "test --all-features" -x "clippy --all-targets --all-features"
 ```
 
----
+______________________________________________________________________
 
 **Testing Best Practices**
+
 - Write tests first for new features (TDD approach)
 - Test edge cases and error conditions
 - Use realistic test data from fixtures
@@ -710,6 +711,7 @@ cargo watch -x "test --all-features" -x "clippy --all-targets --all-features"
 - Measure and maintain good test coverage
 
 **Performance Testing**
+
 - Run benchmarks regularly to catch performance regressions
 - Test with realistic data sizes and network conditions
 - Monitor memory usage during development

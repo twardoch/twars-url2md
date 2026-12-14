@@ -1,20 +1,16 @@
 name: CI/CD Pipeline
-
 on:
   push:
-    branches: [ "main" ]
-    tags: [ "v*" ]
+    branches: ["main"]
+    tags: ["v*"]
   pull_request:
-    branches: [ "main" ]
-
+    branches: ["main"]
 permissions:
   contents: write
   packages: write
-
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: "-D warnings"
-
 jobs:
   test:
     name: Test Suite
@@ -29,42 +25,32 @@ jobs:
             rust: beta
           - os: windows-latest
             rust: beta
-    
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt, clippy
-
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.os }}-${{ matrix.rust }}
-
       - name: Check formatting
         run: cargo fmt --check
         if: matrix.rust == 'stable'
-
       - name: Run clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
-
       - name: Run unit tests
         run: cargo test --lib --all-features
-
       - name: Run integration tests
         run: cargo test --test '*' --all-features
-
       - name: Run doc tests
         run: cargo test --doc --all-features
-
       - name: Test build
         run: cargo build --release --all-features
-
   security-audit:
     name: Security Audit
     runs-on: ubuntu-latest
@@ -73,7 +59,6 @@ jobs:
       - uses: rustsec/audit-check@v1.4.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-
   coverage:
     name: Code Coverage
     runs-on: ubuntu-latest
@@ -81,22 +66,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install cargo-tarpaulin
         run: cargo install cargo-tarpaulin
-
       - name: Run coverage
         run: cargo tarpaulin --out Xml --all-features
-
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
         with:
           file: ./cobertura.xml
           fail_ci_if_error: false
-
   docs-check:
     name: Documentation Check
     runs-on: ubuntu-latest
@@ -104,37 +84,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
           cache: 'pip'
-
       - name: Install MkDocs dependencies
         run: |
           pip install --upgrade pip
           pip install mkdocs-material
           pip install mkdocs-minify-plugin
           pip install pymdown-extensions
-
       - name: Validate MkDocs configuration
         run: |
           cd src_docs
           mkdocs config
-
       - name: Build documentation (dry run)
         run: |
           cd src_docs
           mkdocs build --verbose --clean --strict
-
       - name: Check documentation links
         run: |
           echo "Checking for basic markdown syntax issues..."
           find src_docs/md -name "*.md" -exec echo "Validating: {}" \;
           # Basic validation - check files are not empty and have content
           find src_docs/md -name "*.md" -exec test -s {} \; -print
-
   create-release:
     name: Create Release
     needs: [test, security-audit, docs-check]
@@ -144,11 +118,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Get tag name
         id: tag_name
         run: echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
-
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
@@ -177,7 +149,6 @@ jobs:
             git checkout ${{ steps.tag_name.outputs.tag }}
             cargo build --release
             ```
-
   build-release:
     name: Build Release Binary
     needs: create-release
@@ -210,22 +181,18 @@ jobs:
             target: x86_64-pc-windows-msvc
             name: twars-url2md-windows-x86_64.exe
             cross: false
-
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-
       - name: Install cross-compilation tools
         if: matrix.cross
         run: |
           cargo install cross --git https://github.com/cross-rs/cross
-
       - name: Build binary
         run: |
           if [ "${{ matrix.cross }}" = "true" ]; then
@@ -233,7 +200,6 @@ jobs:
           else
             cargo build --release --target ${{ matrix.target }}
           fi
-
       - name: Prepare binary
         shell: bash
         run: |
@@ -253,12 +219,10 @@ jobs:
             echo "asset_name=${{ matrix.name }}.tar.gz" >> $GITHUB_ENV
             echo "asset_path=./${{ matrix.name }}.tar.gz" >> $GITHUB_ENV
           fi
-
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ env.asset_path }}
-
   publish-crate:
     name: Publish to crates.io
     needs: [test, create-release]
@@ -268,10 +232,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-
       - name: Publish to crates.io
         run: cargo publish --token ${CRATES_TOKEN} --allow-dirty
         env:

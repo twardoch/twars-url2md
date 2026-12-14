@@ -79,13 +79,13 @@ retry_command -i urls.txt -o output/ -v
 
 ### System Variables
 
-| Variable | Purpose | Example |
-|----------|---------|---------|
-| `RUST_LOG` | Logging level | `RUST_LOG=debug` |
-| `RUST_BACKTRACE` | Error traces | `RUST_BACKTRACE=1` |
-| `HTTP_PROXY` | HTTP proxy | `HTTP_PROXY=http://proxy:8080` |
-| `HTTPS_PROXY` | HTTPS proxy | `HTTPS_PROXY=http://proxy:8080` |
-| `NO_PROXY` | Proxy exceptions | `NO_PROXY=localhost,127.0.0.1` |
+| Variable         | Purpose          | Example                         |
+| ---------------- | ---------------- | ------------------------------- |
+| `RUST_LOG`       | Logging level    | `RUST_LOG=debug`                |
+| `RUST_BACKTRACE` | Error traces     | `RUST_BACKTRACE=1`              |
+| `HTTP_PROXY`     | HTTP proxy       | `HTTP_PROXY=http://proxy:8080`  |
+| `HTTPS_PROXY`    | HTTPS proxy      | `HTTPS_PROXY=http://proxy:8080` |
+| `NO_PROXY`       | Proxy exceptions | `NO_PROXY=localhost,127.0.0.1`  |
 
 ### Proxy Settings
 
@@ -204,44 +204,50 @@ main "$@"
 ### Environment-Specific Scripts
 
 === "Development"
-    ```bash
-    #!/bin/bash
-    # config/dev.sh
-    
-    export RUST_LOG=debug
-    export RUST_BACKTRACE=1
-    
-    twars-url2md -i test_urls.txt -o dev_output/ -v
-    ```
+\`\`\`bash
+#!/bin/bash
+\# config/dev.sh
+
+````
+export RUST_LOG=debug
+export RUST_BACKTRACE=1
+
+twars-url2md -i test_urls.txt -o dev_output/ -v
+```
+````
 
 === "Production"
-    ```bash
-    #!/bin/bash
-    # config/prod.sh
-    
-    export RUST_LOG=info
-    
-    if ! twars-url2md -i prod_urls.txt -o prod_output/ --pack prod_archive.md -v; then
-        echo "Processing failed" >&2
-        exit 1
-    fi
-    ```
+\`\`\`bash
+#!/bin/bash
+\# config/prod.sh
+
+````
+export RUST_LOG=info
+
+if ! twars-url2md -i prod_urls.txt -o prod_output/ --pack prod_archive.md -v; then
+    echo "Processing failed" >&2
+    exit 1
+fi
+```
+````
 
 === "CI/CD"
-    ```bash
-    #!/bin/bash
-    # config/ci.sh
-    
-    set -euo pipefail
-    
-    export RUST_LOG=info,twars_url2md=debug
-    
-    OUTPUT_DIR="${CI_PROJECT_DIR}/generated_docs"
-    ARTIFACT_FILE="${CI_PROJECT_DIR}/docs_archive_${CI_COMMIT_SHA}.md"
-    
-    mkdir -p "$OUTPUT_DIR"
-    twars-url2md -i ci_urls.txt -o "$OUTPUT_DIR/" --pack "$ARTIFACT_FILE" -v
-    ```
+\`\`\`bash
+#!/bin/bash
+\# config/ci.sh
+
+````
+set -euo pipefail
+
+export RUST_LOG=info,twars_url2md=debug
+
+OUTPUT_DIR="${CI_PROJECT_DIR}/generated_docs"
+ARTIFACT_FILE="${CI_PROJECT_DIR}/docs_archive_${CI_COMMIT_SHA}.md"
+
+mkdir -p "$OUTPUT_DIR"
+twars-url2md -i ci_urls.txt -o "$OUTPUT_DIR/" --pack "$ARTIFACT_FILE" -v
+```
+````
 
 ## Performance Tuning
 
@@ -525,11 +531,11 @@ validate_environment
 validate_urls "$1"
 ```
 
----
+______________________________________________________________________
 
 !!! tip "Configuration Best Practices"
-    - Store sensitive data in environment variables
-    - Use version control for configuration files
-    - Test configurations before deployment
-    - Monitor resource usage
-    - Document custom workflows
+\- Store sensitive data in environment variables
+\- Use version control for configuration files
+\- Test configurations before deployment
+\- Monitor resource usage
+\- Document custom workflows

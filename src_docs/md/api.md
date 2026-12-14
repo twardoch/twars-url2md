@@ -29,14 +29,17 @@ pub async fn process_urls(
 ```
 
 **Parameters:**
+
 - `urls`: Vector of URLs to process
 - `config`: Processing configuration
 
 **Returns:**
+
 - `Ok(Vec<(String, Error)>)`: Failed URLs with their errors
 - `Err(anyhow::Error)`: Critical error that stopped processing
 
 **Example:**
+
 ```rust
 use twars_url2md::{process_urls, Config};
 use std::path::PathBuf;
@@ -93,6 +96,7 @@ pub struct Config {
 ```
 
 **Fields:**
+
 - `verbose`: Enable detailed logging
 - `max_retries`: Maximum retry attempts for failed requests
 - `output_base`: Base path for output files
@@ -101,6 +105,7 @@ pub struct Config {
 - `pack_file`: Optional path for packed output file
 
 **Default values:**
+
 ```rust
 impl Default for Config {
     fn default() -> Self {
@@ -129,13 +134,16 @@ pub fn extract_urls_from_text(text: &str, base_url: Option<&str>) -> Vec<String>
 ```
 
 **Parameters:**
+
 - `text`: Input text containing URLs
 - `base_url`: Base URL for resolving relative links
 
 **Returns:**
+
 - Vector of extracted and validated URLs
 
 **Example:**
+
 ```rust
 use twars_url2md::url::extract_urls_from_text;
 
@@ -159,6 +167,7 @@ pub fn validate_url(url: &str) -> Result<String, anyhow::Error>
 ```
 
 **Example:**
+
 ```rust
 use twars_url2md::url::validate_url;
 
@@ -178,6 +187,7 @@ pub fn url_to_file_path(url: &str, base_path: &Path) -> PathBuf
 ```
 
 **Example:**
+
 ```rust
 use twars_url2md::url::url_to_file_path;
 use std::path::PathBuf;
@@ -206,6 +216,7 @@ pub async fn fetch_and_clean_html(url: &str) -> Result<String, anyhow::Error>
 ```
 
 **Example:**
+
 ```rust
 use twars_url2md::html::fetch_and_clean_html;
 
@@ -236,6 +247,7 @@ pub async fn process_local_file(file_path: &str) -> Result<String, anyhow::Error
 ```
 
 **Example:**
+
 ```rust
 use twars_url2md::html::process_local_file;
 
@@ -260,6 +272,7 @@ pub fn html_to_markdown(html: &str) -> Result<String, anyhow::Error>
 ```
 
 **Example:**
+
 ```rust
 use twars_url2md::markdown::html_to_markdown;
 

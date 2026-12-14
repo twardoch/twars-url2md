@@ -31,12 +31,12 @@ By participating, you agree to:
 ## Getting Started
 
 1. Fork the repository on GitHub
-2. Clone your fork:
+1. Clone your fork:
    ```bash
    git clone https://github.com/YOUR_USERNAME/twars-url2md.git
    cd twars-url2md
    ```
-3. Add upstream remote:
+1. Add upstream remote:
    ```bash
    git remote add upstream https://github.com/twardoch/twars-url2md.git
    ```
@@ -111,47 +111,53 @@ For a reproducible pipeline that mirrors CI:
 ### Contribution Workflow
 
 1. Create an issue (if none exists) describing your plan
-2. Create a feature branch:
+1. Create a feature branch:
    ```bash
    git checkout -b feature/your-feature-name
    ```
-3. Make changes following coding standards
-4. Write/update tests and keep `./scripts/build.sh --ci` passing locally
-5. Update documentation if needed
-6. Commit with clear messages
-7. Push to your fork and submit a pull request
+1. Make changes following coding standards
+1. Write/update tests and keep `./scripts/build.sh --ci` passing locally
+1. Update documentation if needed
+1. Commit with clear messages
+1. Push to your fork and submit a pull request
 
 ### Issue Resolution Process
 
 For fixing reported issues:
 
 1. **Analyze**:
+
    - Read the issue carefully
    - Reproduce locally
    - Document findings
 
-2. **Create verification tests**:
+1. **Create verification tests**:
+
    - Add tests to `issues/issuetest.py`
    - Ensure tests fail before the fix
    - Cover edge cases
 
-3. **Implement fix**:
+1. **Implement fix**:
+
    - Make minimal changes
    - Follow existing patterns
    - Add debug logging if useful
 
-4. **Verify**:
+1. **Verify**:
+
    ```bash
    python3 issues/issuetest.py
    ./scripts/build.sh --ci
    ```
 
-5. **Document**:
+1. **Document**:
+
    - Update CHANGELOG.md
    - Move issue file to `issues/resolved/`
    - Update affected documentation
 
-6. **Example**:
+1. **Example**:
+
    ```python
    def test_issue_104():
        """Test Issue #104: Adobe CDN timeout fix"""
@@ -179,6 +185,7 @@ footer
 ```
 
 Types:
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation
@@ -188,6 +195,7 @@ Types:
 - `chore`: Build/tools
 
 Example:
+
 ```
 feat(url): add support for custom URL patterns
 
@@ -203,26 +211,31 @@ Closes #123
 ### Rust Style
 
 1. Format with rustfmt:
+
    ```bash
    cargo fmt
    ```
 
-2. Lint with clippy:
+1. Lint with clippy:
+
    ```bash
    cargo clippy --all-targets --all-features
    ```
 
-3. Naming conventions:
+1. Naming conventions:
+
    - `snake_case` for functions/variables
    - `CamelCase` for types/traits
    - `SCREAMING_SNAKE_CASE` for constants
 
-4. Error handling:
+1. Error handling:
+
    - Use `Result<T, E>`
    - Add context with `anyhow::Context`
    - Avoid `unwrap()` outside tests
 
-5. Documentation:
+1. Documentation:
+
    - Document public APIs
    - Include examples in doc comments
    - Use `///` for public, `//` for internal
@@ -268,6 +281,7 @@ python3 issues/issuetest.py   # Issue verification
 - Use descriptive names: `test_extract_urls_from_html_with_base_url`
 
 Example:
+
 ```rust
 #[test]
 fn test_url_extraction() {
@@ -283,6 +297,7 @@ fn test_url_extraction() {
 ### Code Docs
 
 1. Module documentation:
+
    ```rust
    //! Handles URL extraction and validation.
    //!
@@ -290,8 +305,9 @@ fn test_url_extraction() {
    //! and validate them according to rules.
    ```
 
-2. Function documentation:
-   ```rust
+1. Function documentation:
+
+   ````rust
    /// Extract URLs from text.
    ///
    /// # Arguments
@@ -306,9 +322,10 @@ fn test_url_extraction() {
    /// assert_eq!(urls.len(), 1);
    /// ```
    pub fn extract_urls_from_text(text: &str, base_url: Option<&str>) -> Vec<String> {
-   ```
+   ````
 
-3. Generate docs:
+1. Generate docs:
+
    ```bash
    cargo doc --no-deps --open
    ```
@@ -324,24 +341,28 @@ fn test_url_extraction() {
 ### Pull Request Process
 
 1. Update your branch:
+
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
-2. Run quality checks:
+1. Run quality checks:
+
    ```bash
    ./scripts/build.sh --dev                 # format + lint + test + release build
    ./scripts/lint.sh --fix          # optional targeted cleanup
    cargo doc --no-deps
    ```
 
-3. Push to your fork:
+1. Push to your fork:
+
    ```bash
    git push origin feature/your-feature-name
    ```
 
-4. Create PR with:
+1. Create PR with:
+
    - Clear title
    - Description of changes
    - Related issue references
@@ -350,21 +371,21 @@ fn test_url_extraction() {
 ### Review Process
 
 1. Maintainers review your PR
-2. Address feedback
-3. Maintainers merge approved PRs
+1. Address feedback
+1. Maintainers merge approved PRs
 
 ## Release Process
 
 Maintainers handle releases:
 
 1. Bump version in Cargo.toml
-2. Update CHANGELOG.md
-3. Create git tag:
+1. Update CHANGELOG.md
+1. Create git tag:
    ```bash
    git tag -a v1.2.3 -m "Release v1.2.3"
    git push origin v1.2.3
    ```
-4. GitHub Actions automatically:
+1. GitHub Actions automatically:
    - Runs tests
    - Creates release
    - Builds binaries
@@ -380,6 +401,7 @@ Maintainers handle releases:
 ## Recognition
 
 Contributors appear in:
+
 - GitHub contributors list
 - Release notes
 - Project documentation

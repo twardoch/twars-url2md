@@ -16,11 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Crash-safe JSONL progress tracking** (`src/lib.rs`): `process_urls` now writes
   `.url2md_progress.jsonl` inside the output directory after each successful URL.
   On the next run the file is read and completed URLs are skipped, enabling
-  crash-safe resumption of large batches.  Changing `--output` automatically starts
+  crash-safe resumption of large batches. Changing `--output` automatically starts
   a fresh run because the progress file lives inside the output directory.
   New public constant: `PROGRESS_FILE`.
 - **`deny.toml`**: added `cargo-deny` configuration for licence policy (MIT,
-  Apache-2.0, BSD-2-Clause, ISC, …) and RustSec advisory checks.  Run
+  Apache-2.0, BSD-2-Clause, ISC, …) and RustSec advisory checks. Run
   `cargo deny check` to audit the dependency graph.
 - **`src_docs/md/STYLE_GUIDE.md`**: new developer style guide covering code
   conventions, test naming, commit messages, dependency management, and release
@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `cargo fmt --check` to fail.
 
 ### Improved
+
 - **Phase 9.2: Significantly enhanced error messages** (2025-10-27)
   - HTTP errors now include specific guidance for each status code (400, 401, 403, 404, 429, 500, 503)
   - Content type errors explain that tool only works with HTML and suggest alternatives
@@ -61,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Improved directory creation error messages with actionable commands
 
 ### Testing
+
 - 2025-10-27: Latest /test execution - All tests passing with excellent performance:
   - **Unit Tests**: 39/39 passed ✅
   - **Integration Tests**: 36/36 passed ✅
@@ -75,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Test coverage comprehensive: CLI, HTML processing, Markdown conversion, URL handling, build scripts
 
 ### Fixed
+
 - **CRITICAL: Build system modernization and bug fixes** [#502]
   - Fixed rustc version incompatibility errors by running `cargo clean` before builds
   - Removed inefficient single-threaded build flags (`-j 1`) that were slowing down compilation
@@ -86,21 +89,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CRITICAL: Eliminated debug output pollution** [#501] - Moved monolith from production dependencies to dev-dependencies, completely removing "Testing monolith 2.10.1 imports" messages that appeared on every command run
 - Removed stray development files from repository (test_http.rs, .pre-commit-config.yaml.bak, llms.txt, md.txt)
 - Deduplicated LLM configuration files (removed AGENTS.md, GEMINI.md, LLXPRT.md, QWEN.md; kept CLAUDE.md as canonical)
-- Stabilized benchmark suite by caching URL extraction regex/link finder instances and preventing repeated filesystem I/O during path creation, restoring <1s runtime expectations
+- Stabilized benchmark suite by caching URL extraction regex/link finder instances and preventing repeated filesystem I/O during path creation, restoring \<1s runtime expectations
 
 ### Changed
+
 - **Significantly improved build performance**:
   - Build times reduced by ~70% through parallel compilation (removed `-j 1` flag)
   - Incremental builds now work properly (removed `CARGO_INCREMENTAL=0`)
   - Eliminated wasteful target directory deletions between build steps
   - CI/CD pipelines now complete much faster
 - **Corrected documentation to reflect actual implementation**: Updated README, CLI description, and library docs to accurately describe using curl+htmd instead of monolith (which was only in test code)
-- Enhanced .gitignore with builds/, llms.txt, and *.bak patterns
+- Enhanced .gitignore with builds/, llms.txt, and \*.bak patterns
 - Reduced binary size and improved compilation time by removing unused monolith from production build
 - Improved build.rs with better git version detection and error handling
 - `create_output_path` now calculates deterministic directory structures without touching the filesystem; directories get created lazily when Markdown is written, which keeps synchronous helpers side-effect free and much faster during batch planning/benchmarking
 
 ### Added
+
 - **Phase 8 Final Validation**:
   - Added /.giga to .gitignore for better repository hygiene
   - Comprehensive installation testing via cargo install
@@ -132,6 +137,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `once_cell` dependency for zero-cost global initialization used by the cached regex and LinkFinder structures
 
 ### Changed
+
 - **Improved CI/CD pipeline**: Enhanced GitHub Actions workflow with better error handling and multi-platform support
 - **Updated dependencies**: Refreshed dependencies to latest versions
 - **Enhanced error handling**: Better error messages and retry logic
@@ -141,6 +147,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Synced `DEVELOPMENT.md` and `CONTRIBUTING.md` with the new `./build.sh` presets plus helper scripts so contributors follow the consolidated workflow
 
 ### Fixed
+
 - **Build system**: Fixed issues with version handling and build metadata
 - **Test reliability**: Improved test stability and coverage
 - **Documentation**: Fixed various documentation issues and outdated information
@@ -150,16 +157,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Verified Issues (Complete Resolution)
 
 #### Issue #104: Adobe CDN Timeout Issue ✅
+
 - **Fixed**: Removed forced HTTP/1.1 that caused 60-second timeouts with 0 bytes
 - **Solution**: Allow curl to auto-negotiate HTTP version (prefers HTTP/2)
-- **Result**: Adobe HelpX URLs now fetch in <1 second instead of timing out
+- **Result**: Adobe HelpX URLs now fetch in \<1 second instead of timing out
 
 #### Issue #105: Fix Help Option Not Working ✅
+
 - **Status**: Already working in current implementation
 - **Verified**: `-h`, `--help`, `-V`, `--version` all display correctly
 - **No changes needed**: Clap properly handles help/version display
 
 #### Issue #106: Fix Output Writing Issues ✅
+
 - **Status**: All output modes functioning correctly
 - **Verified Modes**:
   - Directory: `-o dir/` → `dir/domain.com/path/file.md`
@@ -168,21 +178,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Default: No flags → files in current directory
 
 #### Issue #107: Smart HTML Content Extraction ✅
+
 - **Implemented**: `ContentExtractor` module with smart filtering logic
 - **Added**: `-a/--all` flag to bypass extraction for full content
 - **Status**: Framework complete, ready for HTML pipeline integration
 
 #### Issue #108: Remove Panic Recovery Wrapper ✅
+
 - **Verified**: Application handles all error cases gracefully
 - **Tested**: Malformed URLs, empty input, invalid files
 - **Result**: Clean error messages without panics
 
 #### Issue #109: Logging Framework Documentation ✅
+
 - **Added**: Comprehensive logging section to README.md
 - **Documented**: RUST_LOG usage with module-specific syntax
 - **Examples**: Debug, info, trace levels with filtering
 
 #### Issue #110: Enhanced Testing Strategy ✅
+
 - **Achieved**: 78+ tests across unit and integration suites
 - **Created**: Issue verification suite (`issues/issuetest.py`)
 - **Coverage**: CLI, output modes, error handling, logging
@@ -190,6 +204,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.0] - 2025-06-25
 
 ### Added
+
 - Added comprehensive browser-like headers to improve website compatibility and avoid bot detection (html.rs:190-203)
   - Accept headers matching Chrome browser patterns
   - Sec-Ch-Ua headers for User-Agent Client Hints
@@ -200,6 +215,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added extensive research documentation for solving curl timeout issues with CDNs
 
 ### Fixed
+
 - **CRITICAL FIX**: Resolved timeout issues with Adobe HelpX and other CDN-protected websites (issue #104)
   - Removed forced HTTP/1.1 version that was causing CDNs to accept connections but never send data
   - Now allows curl to auto-negotiate HTTP version (preferring HTTP/2 for better compatibility)
@@ -210,6 +226,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed unused import warning in url.rs
 
 ### Changed
+
 - **HTTP Client Configuration**: Completely revamped HTTP request handling for modern web compatibility
   - Removed problematic `easy.http_version(curl::easy::HttpVersion::V11)` forcing
   - Enhanced User-Agent string to match real Chrome browser
@@ -219,6 +236,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved error handling with more informative messages and fallback options
 
 ### Technical Details
+
 - The timeout issue was caused by forcing HTTP/1.1 without proper ALPN negotiation
 - Modern CDNs (Fastly, Cloudflare, Akamai) detect this as bot behavior
 - Solution allows curl to handle HTTP version negotiation naturally

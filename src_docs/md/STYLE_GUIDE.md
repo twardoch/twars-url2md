@@ -6,24 +6,24 @@ this_file: src_docs/md/STYLE_GUIDE.md
 
 Conventions for contributing code, tests, and documentation to `twars-url2md`.
 
----
+______________________________________________________________________
 
 ## Rust code
 
 ### Formatting and linting
 
-- **`cargo fmt`** is mandatory before every commit.  The CI `cargo fmt --check` step enforces it.
+- **`cargo fmt`** is mandatory before every commit. The CI `cargo fmt --check` step enforces it.
 - **`cargo clippy --all-targets -- -D warnings`** must produce zero diagnostics.
 - **Edition 2021** — use modern idioms (`let`-`else`, `if let` chains, `?` everywhere).
 
 ### Naming
 
-| Item | Convention | Example |
-|------|-----------|---------|
-| Types, traits, enums | `UpperCamelCase` | `Config`, `ProcessingError` |
-| Functions, methods, variables | `snake_case` | `process_urls`, `output_base` |
-| Constants | `SCREAMING_SNAKE_CASE` | `USER_AGENT_STRING`, `PROGRESS_FILE` |
-| Modules | `snake_case` | `html`, `markdown`, `url` |
+| Item                          | Convention             | Example                              |
+| ----------------------------- | ---------------------- | ------------------------------------ |
+| Types, traits, enums          | `UpperCamelCase`       | `Config`, `ProcessingError`          |
+| Functions, methods, variables | `snake_case`           | `process_urls`, `output_base`        |
+| Constants                     | `SCREAMING_SNAKE_CASE` | `USER_AGENT_STRING`, `PROGRESS_FILE` |
+| Modules                       | `snake_case`           | `html`, `markdown`, `url`            |
 
 ### Error handling
 
@@ -48,7 +48,7 @@ Conventions for contributing code, tests, and documentation to `twars-url2md`.
 - Module-level `//!` docs must describe the module's role in the pipeline and reference the other modules it interacts with.
 - `# Examples` sections in public API docs must compile (`cargo test --doc`).
 
----
+______________________________________________________________________
 
 ## Tests
 
@@ -59,18 +59,19 @@ fn test_<function>_when_<condition>_then_<result>()
 ```
 
 Examples:
+
 - `test_parse_progress_url_valid`
 - `test_load_progress_nonexistent_dir_returns_empty`
 - `test_progress_file_restarts_on_output_dir_change`
 
 ### Test categories
 
-| Category | Location | Scope |
-|----------|----------|-------|
-| Unit | `src/<module>.rs` `#[cfg(test)]` | Single function, no I/O |
-| Integration | `tests/integration/` | Full pipeline, mockito HTTP server |
-| URL extraction | `tests/unit/url_tests.rs` | `extract_urls_from_text` edge cases |
-| Benchmarks | `tests/benchmarks.rs` | Wall-clock assertions, not `criterion` |
+| Category       | Location                         | Scope                                  |
+| -------------- | -------------------------------- | -------------------------------------- |
+| Unit           | `src/<module>.rs` `#[cfg(test)]` | Single function, no I/O                |
+| Integration    | `tests/integration/`             | Full pipeline, mockito HTTP server     |
+| URL extraction | `tests/unit/url_tests.rs`        | `extract_urls_from_text` edge cases    |
+| Benchmarks     | `tests/benchmarks.rs`            | Wall-clock assertions, not `criterion` |
 
 ### Network tests
 
@@ -87,7 +88,7 @@ assert!(path.exists(), "progress file should be created in output dir after proc
 assert_eq!(errors.len(), 0, "all URLs should succeed; got: {:?}", errors);
 ```
 
----
+______________________________________________________________________
 
 ## Git commits
 
@@ -96,17 +97,18 @@ assert_eq!(errors.len(), 0, "all URLs should succeed; got: {:?}", errors);
 - Body (optional): *why* the change was made, not *what* — the diff already shows what.
 
 Examples:
+
 ```
 Add crash-safe JSONL progress tracking
 Fix CDN bot-detection by adding Sec-Fetch headers
 Bump tokio minimum version to 1.38
 ```
 
----
+______________________________________________________________________
 
 ## Documentation pages
 
-- Source lives in `src_docs/md/`.  The built site goes to `docs/` (git-tracked for GitHub Pages).
+- Source lives in `src_docs/md/`. The built site goes to `docs/` (git-tracked for GitHub Pages).
 - Build with: `mkdocs build -f src_docs/mkdocs.yml`
 - Serve locally with: `mkdocs serve -f src_docs/mkdocs.yml`
 - Use Mermaid for architecture diagrams; keep diagrams up to date when module structure changes.
@@ -122,7 +124,7 @@ this_file: src_docs/md/page-name.md
 ---
 ```
 
----
+______________________________________________________________________
 
 ## Dependency management
 
@@ -131,14 +133,14 @@ this_file: src_docs/md/page-name.md
 - Run `cargo deny check` after adding or updating dependencies to verify licence compatibility and absence of known advisories.
 - Keep `[dev-dependencies]` separate from `[dependencies]` — dev-only crates must not appear in the release binary.
 
----
+______________________________________________________________________
 
 ## Releasing
 
-See `publish.sh` for the release workflow.  In brief:
+See `publish.sh` for the release workflow. In brief:
 
 1. Update `CHANGELOG.md` under `## [Unreleased]`.
-2. Tag: `git tag v<version>`.
-3. `cargo publish --dry-run` — verify the package.
-4. `cargo publish`.
-5. `mkdocs build -f src_docs/mkdocs.yml` then push `docs/`.
+1. Tag: `git tag v<version>`.
+1. `cargo publish --dry-run` — verify the package.
+1. `cargo publish`.
+1. `mkdocs build -f src_docs/mkdocs.yml` then push `docs/`.

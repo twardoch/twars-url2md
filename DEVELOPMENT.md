@@ -27,17 +27,20 @@ This guide explains how to work with the `twars-url2md` codebase. It covers setu
 ### Getting Started
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/twardoch/twars-url2md.git
    cd twars-url2md
    ```
 
-2. **Install dependencies:**
+1. **Install dependencies:**
+
    ```bash
    cargo build
    ```
 
-3. **Run tests:**
+1. **Run tests:**
+
    ```bash
    cargo test
    ```
@@ -159,23 +162,23 @@ We follow [Semantic Versioning (semver)](https://semver.org/):
 Versions are automatically determined from git tags:
 
 1. **Tagged releases**: Version comes from git tag (e.g., `v1.5.0` → `1.5.0`)
-2. **Development builds**: Version includes commit info (e.g., `1.4.2-dev.5.g1234567`)
-3. **Dirty builds**: Version includes `-dirty` suffix
+1. **Development builds**: Version includes commit info (e.g., `1.4.2-dev.5.g1234567`)
+1. **Dirty builds**: Version includes `-dirty` suffix
 
 ### Creating a Release
 
 1. **Update CHANGELOG.md** with new version information
-2. **Run tests** to ensure everything works:
+1. **Run tests** to ensure everything works:
    ```bash
    ./scripts/test.sh
    ```
-3. **Create release** (dry run first):
+1. **Create release** (dry run first):
    ```bash
    ./scripts/release.sh --version 1.5.0 --dry-run
    ./scripts/release.sh --version 1.5.0
    ```
-4. **Push to GitHub** (done automatically by script)
-5. **Monitor CI/CD** pipeline at [GitHub Actions](https://github.com/twardoch/twars-url2md/actions)
+1. **Push to GitHub** (done automatically by script)
+1. **Monitor CI/CD** pipeline at [GitHub Actions](https://github.com/twardoch/twars-url2md/actions)
 
 ## CI/CD Pipeline
 
@@ -184,19 +187,19 @@ Versions are automatically determined from git tags:
 Our CI/CD pipeline (`.github/workflows/ci.yml`) includes:
 
 1. **Test Suite**: Runs on Linux, macOS, and Windows with stable and beta Rust
-2. **Security Audit**: Automated vulnerability scanning with `cargo-audit`
-3. **Code Coverage**: Coverage reporting with `tarpaulin`
-4. **Multi-platform Builds**: Creates binaries for:
+1. **Security Audit**: Automated vulnerability scanning with `cargo-audit`
+1. **Code Coverage**: Coverage reporting with `tarpaulin`
+1. **Multi-platform Builds**: Creates binaries for:
    - Linux: x86_64, aarch64, musl
    - macOS: x86_64, aarch64
    - Windows: x86_64
-5. **Release Automation**: Publishes to GitHub Releases and crates.io
+1. **Release Automation**: Publishes to GitHub Releases and crates.io
 
 ### Pipeline Triggers
 
 - **Pull Requests**: Run tests and security audit
 - **Main Branch**: Run full test suite
-- **Tags** (v*): Run tests, build releases, and publish
+- **Tags** (v\*): Run tests, build releases, and publish
 
 ### Secrets Configuration
 
@@ -224,11 +227,11 @@ The following secrets must be configured in GitHub:
 ### Pull Request Process
 
 1. **Fork** the repository
-2. **Create** a feature branch
-3. **Make** your changes with tests
-4. **Run** the test suite: `./scripts/test.sh`
-5. **Update** documentation if needed
-6. **Submit** a pull request
+1. **Create** a feature branch
+1. **Make** your changes with tests
+1. **Run** the test suite: `./scripts/test.sh`
+1. **Update** documentation if needed
+1. **Submit** a pull request
 
 ### Development Best Practices
 
@@ -244,9 +247,9 @@ The following secrets must be configured in GitHub:
 ### Core Components
 
 1. **URL Processing** (`url.rs`): Extract and validate URLs from various formats
-2. **HTML Fetching** (`html.rs`): Robust HTTP client with retry logic
-3. **Markdown Conversion** (`markdown.rs`): Clean HTML-to-Markdown conversion
-4. **CLI Interface** (`cli.rs`): User-friendly command-line interface
+1. **HTML Fetching** (`html.rs`): Robust HTTP client with retry logic
+1. **Markdown Conversion** (`markdown.rs`): Clean HTML-to-Markdown conversion
+1. **CLI Interface** (`cli.rs`): User-friendly command-line interface
 
 ### Design Principles
 
@@ -267,9 +270,9 @@ The following secrets must be configured in GitHub:
 For questions or issues:
 
 1. **Check** the [README](README.md) for usage information
-2. **Review** existing [GitHub Issues](https://github.com/twardoch/twars-url2md/issues)
-3. **Create** a new issue for bugs or feature requests
-4. **Join** discussions in the repository
+1. **Review** existing [GitHub Issues](https://github.com/twardoch/twars-url2md/issues)
+1. **Create** a new issue for bugs or feature requests
+1. **Join** discussions in the repository
 
 ## License
 

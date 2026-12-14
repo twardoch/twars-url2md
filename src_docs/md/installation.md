@@ -9,63 +9,62 @@ Binaries are ready to use and require no dependencies.
 ### One-Line Installation
 
 === "Linux & macOS"
-    ```bash
-    curl -fsSL https://raw.githubusercontent.com/twardoch/twars-url2md/main/install.sh | bash
-    ```
+`bash     curl -fsSL https://raw.githubusercontent.com/twardoch/twars-url2md/main/install.sh | bash     `
 
 === "Custom Directory"
-    ```bash
-    curl -fsSL https://raw.githubusercontent.com/twardoch/twars-url2md/main/install.sh | bash -s -- --install-dir ~/.local/bin
-    ```
+`bash     curl -fsSL https://raw.githubusercontent.com/twardoch/twars-url2md/main/install.sh | bash -s -- --install-dir ~/.local/bin     `
 
 === "Windows PowerShell"
-    ```powershell
-    # Download and run the Windows installer manually
-    # See manual installation section below
-    ```
+`powershell     # Download and run the Windows installer manually     # See manual installation section below     `
 
 ### Manual Binary Installation
 
 Download from the [GitHub Releases page](https://github.com/twardoch/twars-url2md/releases/latest).
 
 === "macOS"
-    ```bash
-    # Intel x86_64
-    curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-macos-x86_64.tar.gz | tar xz
-    
-    # Apple Silicon (M1/M2/M3)
-    curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-macos-aarch64.tar.gz | tar xz
-    
-    # Move to PATH
-    sudo mv twars-url2md /usr/local/bin/
-    ```
+\`\`\`bash
+\# Intel x86_64
+curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-macos-x86_64.tar.gz | tar xz
+
+````
+# Apple Silicon (M1/M2/M3)
+curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-macos-aarch64.tar.gz | tar xz
+
+# Move to PATH
+sudo mv twars-url2md /usr/local/bin/
+```
+````
 
 === "Linux"
-    ```bash
-    # x86_64
-    curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-x86_64.tar.gz | tar xz
-    
-    # ARM64 (aarch64)
-    curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-aarch64.tar.gz | tar xz
-    
-    # Static binary (musl) - works on any Linux
-    curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-x86_64-musl.tar.gz | tar xz
-    
-    # Move to PATH
-    sudo mv twars-url2md /usr/local/bin/
-    ```
+\`\`\`bash
+\# x86_64
+curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-x86_64.tar.gz | tar xz
+
+````
+# ARM64 (aarch64)
+curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-aarch64.tar.gz | tar xz
+
+# Static binary (musl) - works on any Linux
+curl -L https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-linux-x86_64-musl.tar.gz | tar xz
+
+# Move to PATH
+sudo mv twars-url2md /usr/local/bin/
+```
+````
 
 === "Windows"
-    ```powershell
-    # Download the zip file
-    Invoke-WebRequest -Uri https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-windows-x86_64.zip -OutFile twars-url2md.zip
-    
-    # Extract
-    Expand-Archive twars-url2md.zip -DestinationPath .
-    
-    # Move to a directory in your PATH (example: C:\Windows\System32)
-    # Or add the current directory to your PATH environment variable
-    ```
+\`\`\`powershell
+\# Download the zip file
+Invoke-WebRequest -Uri https://github.com/twardoch/twars-url2md/releases/latest/download/twars-url2md-windows-x86_64.zip -OutFile twars-url2md.zip
+
+````
+# Extract
+Expand-Archive twars-url2md.zip -DestinationPath .
+
+# Move to a directory in your PATH (example: C:\Windows\System32)
+# Or add the current directory to your PATH environment variable
+```
+````
 
 ## Package Managers
 
@@ -82,12 +81,12 @@ This builds from source and may take a few minutes, but gives you an optimized b
 ### Homebrew (macOS/Linux)
 
 !!! warning "Coming Soon"
-    Homebrew formula planned for a future release.
+Homebrew formula planned for a future release.
 
 ### Chocolatey (Windows)
 
 !!! warning "Coming Soon"
-    Chocolatey package planned for a future release.
+Chocolatey package planned for a future release.
 
 ## Building from Source
 
@@ -173,75 +172,83 @@ docker run -v $(pwd)/output:/output twars-url2md https://example.com -o /output
 ### Common Issues
 
 === "Permission Denied"
-    ```bash
-    # If you get permission denied when moving to /usr/local/bin
-    sudo mv twars-url2md /usr/local/bin/
-    
-    # Or install to a user directory
-    mkdir -p ~/.local/bin
-    mv twars-url2md ~/.local/bin/
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-    source ~/.bashrc
-    ```
+\`\`\`bash
+\# If you get permission denied when moving to /usr/local/bin
+sudo mv twars-url2md /usr/local/bin/
+
+````
+# Or install to a user directory
+mkdir -p ~/.local/bin
+mv twars-url2md ~/.local/bin/
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+````
 
 === "Command Not Found"
-    ```bash
-    # Verify the binary is in your PATH
-    which twars-url2md
-    
-    # Check your PATH
-    echo $PATH
-    
-    # Add directory to PATH if needed
-    export PATH="/usr/local/bin:$PATH"
-    ```
+\`\`\`bash
+\# Verify the binary is in your PATH
+which twars-url2md
+
+````
+# Check your PATH
+echo $PATH
+
+# Add directory to PATH if needed
+export PATH="/usr/local/bin:$PATH"
+```
+````
 
 === "SSL/TLS Errors"
-    ```bash
-    # Update CA certificates (Linux)
-    sudo apt-get update && sudo apt-get install ca-certificates
-    
-    # macOS - update certificates
-    brew update && brew upgrade ca-certificates
-    ```
+\`\`\`bash
+\# Update CA certificates (Linux)
+sudo apt-get update && sudo apt-get install ca-certificates
+
+````
+# macOS - update certificates
+brew update && brew upgrade ca-certificates
+```
+````
 
 === "Rust Compilation Errors"
-    ```bash
-    # Update Rust toolchain
-    rustup update
-    
-    # Install required components
-    rustup component add rustfmt clippy
-    
-    # Clear cache and rebuild
-    cargo clean
-    cargo build --release
-    ```
+\`\`\`bash
+\# Update Rust toolchain
+rustup update
+
+````
+# Install required components
+rustup component add rustfmt clippy
+
+# Clear cache and rebuild
+cargo clean
+cargo build --release
+```
+````
 
 ### Platform-Specific Notes
 
 === "Linux"
-    - **Static binary** (`musl`) works on any Linux distribution
-    - **Dynamic binary** requires glibc 2.17+ (available on most modern distributions)
-    - For older distributions, use the static binary or build from source
+\- **Static binary** (`musl`) works on any Linux distribution
+\- **Dynamic binary** requires glibc 2.17+ (available on most modern distributions)
+\- For older distributions, use the static binary or build from source
 
 === "macOS"
-    - **x86_64** version works on Intel Macs and Apple Silicon under Rosetta 2
-    - **aarch64** version is optimized for Apple Silicon (M1/M2/M3)
-    - macOS 10.15+ required for pre-compiled binaries
+\- **x86_64** version works on Intel Macs and Apple Silicon under Rosetta 2
+\- **aarch64** version is optimized for Apple Silicon (M1/M2/M3)
+\- macOS 10.15+ required for pre-compiled binaries
 
 === "Windows"
-    - Requires Windows 10 or later
-    - Binary is built with MSVC toolchain
-    - No additional runtime dependencies required
+\- Requires Windows 10 or later
+\- Binary is built with MSVC toolchain
+\- No additional runtime dependencies required
 
 ## Next Steps
 
 Once installed, see the [Quick Start Guide](quickstart.md) for basic usage or [Basic Usage](usage.md) for full command-line documentation.
 
----
+______________________________________________________________________
 
 !!! tip "Stay Updated"
-    - Watch the [GitHub repository](https://github.com/twardoch/twars-url2md) for new releases
-    - Check the [changelog](https://github.com/twardoch/twars-url2md/releases) for version updates
-    - Enable GitHub notifications for release announcements
+\- Watch the [GitHub repository](https://github.com/twardoch/twars-url2md) for new releases
+\- Check the [changelog](https://github.com/twardoch/twars-url2md/releases) for version updates
+\- Enable GitHub notifications for release announcements

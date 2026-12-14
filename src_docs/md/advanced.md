@@ -15,8 +15,9 @@ curl -s https://news.ycombinator.com | \
 ```
 
 **Supports**:
+
 - HTML `<a href="...">` tags
-- Markdown `[text](url)` links  
+- Markdown `[text](url)` links
 - Plain text URLs (http/https)
 - Relative URLs with base URL resolution
 - Multiple URL formats in single input
@@ -37,6 +38,7 @@ twars-url2md -i content.html --base-url https://mysite.com/current/page -o resol
 ```
 
 **Result**: Relative URLs become:
+
 - `/docs/guide.html` → `https://mysite.com/docs/guide.html`
 - `../api/reference.html` → `https://mysite.com/api/reference.html`
 - External URLs remain unchanged
@@ -59,6 +61,7 @@ twars-url2md -i mixed_urls.txt -o filtered/ -v
 ```
 
 **Automatic filtering**:
+
 - ✅ `http://` and `https://` URLs
 - ❌ `ftp://`, `mailto:`, `file://` (except local files)
 - ❌ Invalid or malformed URLs
@@ -75,6 +78,7 @@ twars-url2md -i research_papers.txt --pack "research-$(date +%Y-%m-%d).md" -v
 ```
 
 **Packed format features**:
+
 - URL as primary heading (`# https://example.com`)
 - Preserves original URL order
 - Clear content separation
@@ -90,6 +94,7 @@ twars-url2md -i urls.txt -o individual_files/ --pack archive.md -v
 ```
 
 **Use cases**:
+
 - Individual files for browsing/editing
 - Packed file for searching/archiving
 - Different output formats for different workflows
@@ -106,10 +111,11 @@ twars-url2md "https://doc.rust-lang.org/book/ch01-01-installation.html" -o outpu
 **Generated path**: `output/doc.rust-lang.org/book/ch01-01-installation.md`
 
 **Path generation rules**:
+
 1. Domain becomes top-level directory
-2. Path segments become subdirectories
-3. Final segment becomes filename with `.md` extension
-4. Query parameters and fragments are normalized/removed
+1. Path segments become subdirectories
+1. Final segment becomes filename with `.md` extension
+1. Query parameters and fragments are normalized/removed
 
 ## Local File Processing
 
@@ -409,30 +415,30 @@ find output_chunk_* -name "*.md" -exec cp {} final_output/ \;
 ### Optimization Tips
 
 === "Network Optimization"
-    ```bash
-    # For sites behind CDNs, verbose mode helps debug
-    twars-url2md https://cdn-protected-site.com -v
-    
-    # Batch similar domains together for connection reuse
-    grep 'github.com' urls.txt | twars-url2md --stdin -o github/ -v
-    grep 'docs.rs' urls.txt | twars-url2md --stdin -o rust_docs/ -v
-    ```
+\`\`\`bash
+\# For sites behind CDNs, verbose mode helps debug
+twars-url2md https://cdn-protected-site.com -v
 
-=== "Storage Optimization"  
-    ```bash
-    # Use packed output for space efficiency
-    twars-url2md -i urls.txt --pack compressed-archive.md
-    
-    # Clean up intermediate files
-    twars-url2md -i urls.txt -o temp/ --pack final.md && rm -rf temp/
-    ```
+````
+# Batch similar domains together for connection reuse
+grep 'github.com' urls.txt | twars-url2md --stdin -o github/ -v
+grep 'docs.rs' urls.txt | twars-url2md --stdin -o rust_docs/ -v
+```
+````
+
+=== "Storage Optimization"\
+\`\`\`bash
+\# Use packed output for space efficiency
+twars-url2md -i urls.txt --pack compressed-archive.md
+
+````
+# Clean up intermediate files
+twars-url2md -i urls.txt -o temp/ --pack final.md && rm -rf temp/
+```
+````
 
 === "Processing Optimization"
-    ```bash
-    # Pre-filter URLs to reduce processing time
-    grep -E '\.(html|htm|php)(\?|$)' urls.txt | \
-      twars-url2md --stdin -o filtered_output/ -v
-    ```
+`bash     # Pre-filter URLs to reduce processing time     grep -E '\.(html|htm|php)(\?|$)' urls.txt | \       twars-url2md --stdin -o filtered_output/ -v     `
 
 ## Error Handling and Recovery
 
@@ -511,11 +517,11 @@ twars-url2md -i urls.txt -o output/ -v 2>&1 | \
 } > processing_report.txt
 ```
 
----
+______________________________________________________________________
 
 !!! tip "Advanced Workflows"
-    - Combine multiple processing strategies for complex pipelines
-    - Use shell scripting for custom workflows
-    - Monitor system resources during large operations
-    - Implement error handling for production use
-    - Consider container orchestration for large-scale processing
+\- Combine multiple processing strategies for complex pipelines
+\- Use shell scripting for custom workflows
+\- Monitor system resources during large operations
+\- Implement error handling for production use
+\- Consider container orchestration for large-scale processing
